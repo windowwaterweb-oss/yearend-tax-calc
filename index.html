@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 귀속 연말정산 3분 간이 계산기 | 고향사랑기부금 · 보육수당 · 2017년생 체크</title>
+<meta name="description" content="2026년 귀속 연말정산에서 많이 놓치는 고향사랑기부금 세액공제(10만 이하 100% / 10만~20만 44% / 20만 초과 16.5%), 보육수당 비과세(자녀 1인당 월 20만 원), 2017년생 자녀세액공제 제외 여부를 무료로 바로 확인해 보세요.">
+<meta property="og:title" content="2026년 귀속 연말정산 3분 간이 계산기">
+<meta property="og:description" content="고향사랑기부금 세액공제 · 보육수당 비과세 · 2017년생 자녀세액공제 체크를 무료로 계산해 보세요. 2027년 1~2월 제출용.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<style>
+  :root { --navy:#0b1b3a; --navy2:#123263; --mint:#5ef2b0; --mint-dark:#0e8f60; --ink:#17223a; --muted:#5c6b84; --line:#dfe7f3; --bg:#f4f7fc; --amber:#b36b00; --red:#a32a15; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif; color: var(--ink); background: #fff; line-height: 1.55; word-break: keep-all; }
+  a { color: #113a7c; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+  header.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0d4360 100%); color: #fff; padding: 34px 0 46px; }
+  .badge { display: inline-block; font-size: 12.5px; color: #cfe0ff; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); border-radius: 99px; padding: 5px 13px; }
+  h1 { margin-top: 16px; font-size: clamp(26px, 5vw, 40px); line-height: 1.22; letter-spacing: -1px; }
+  h1 em { font-style: normal; color: var(--mint); }
+  .sub { margin-top: 12px; font-size: clamp(14.5px, 1.8vw, 17px); color: #c9d8f2; max-width: 700px; }
+  .hero-notes { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 12.5px; color: #0b1b3a; background: var(--mint); border-radius: 99px; padding: 5px 11px; font-weight: 700; }
+  main { padding: 24px 0 56px; background: var(--bg); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px; margin-top: 18px; box-shadow: 0 4px 18px rgba(16,38,77,.05); }
+  .card h2 { font-size: 20px; letter-spacing: -.4px; color: #10264d; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #10264d; color: var(--mint); font-size: 15px; font-weight: 800; }
+  .card .lead { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .grid { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 13.5px; color: #2c3b56; font-weight: 700; }
+  label.f span { display: block; font-weight: 400; color: #7a89a1; font-size: 12px; margin-bottom: 4px; }
+  input[type=number] { width: 100%; margin-top: 5px; padding: 11px 12px; font-size: 17px; border: 1.5px solid #cbd7ea; border-radius: 10px; background: #fbfcff; color: #10264d; font-weight: 700; }
+  input[type=number]:focus { outline: none; border-color: var(--mint-dark); background: #fff; }
+  .hint { font-size: 12px; color: #7a89a1; margin-top: 5px; }
+  .chk { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 13.5px; color: #2c3b56; font-weight: 700; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; margin-top: 2px; accent-color: #0e8f60; }
+  .chk span { font-weight: 400; color: #7a89a1; font-size: 12px; display: block; }
+  .radios { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .radios label { flex: 1 1 140px; display: flex; align-items: center; gap: 8px; border: 1.5px solid #cbd7ea; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; color: #2c3b56; cursor: pointer; background: #fbfcff; }
+  .radios input { accent-color: #0e8f60; }
+  .result { background: linear-gradient(150deg, #10264d, #173f7a); border-radius: 16px; padding: 18px; color: #fff; }
+  .result .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 13.5px; color: #c9d8f2; }
+  .result .row:last-of-type { border-bottom: none; }
+  .result .row b { font-size: 17px; color: #fff; letter-spacing: -.2px; white-space: nowrap; }
+  .result .row big { font-size: 25px; font-weight: 800; color: var(--mint); white-space: nowrap; }
+  .result .fine { margin-top: 8px; font-size: 11.5px; color: #9fb6da; line-height: 1.55; }
+  .result ul.break { list-style: none; margin: 6px 0 2px; }
+  .result ul.break li { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #b9cbe8; padding: 3px 0; }
+  .result ul.break li b { font-size: 13px; color: #fff; white-space: nowrap; }
+  .status { margin-top: 10px; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; }
+  .st-ok { background: #dff8ea; color: #0b6e4a; }
+  .st-warn { background: #ffe4de; color: var(--red); }
+  .st-neutral { background: #eef4ff; color: #24406e; }
+  .st-amber { background: #fff4d9; color: var(--amber); }
+  .status small { display: block; font-weight: 400; font-size: 12.5px; color: #4a5a72; margin-top: 4px; line-height: 1.55; }
+  .total { margin-top: 18px; border: 2px solid #10264d; border-radius: 18px; padding: 20px; background: #fff; }
+  .total h2 { font-size: 20px; color: #10264d; margin-bottom: 10px; }
+  .total .trow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #e3eaf5; font-size: 14px; color: #33425c; }
+  .total .trow:last-of-type { border-bottom: none; }
+  .total .trow b { color: #10264d; font-size: 17px; }
+  .total .trow.big { border-top: 2px solid #10264d; margin-top: 4px; padding-top: 13px; }
+  .total .trow.big span { font-weight: 800; color: #10264d; font-size: 15px; }
+  .total .trow.big b { color: #0e8f60; font-size: 24px; }
+  .total .fine { margin-top: 10px; font-size: 12px; color: #7a89a1; }
+  .cta { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .cta { grid-template-columns: 1fr; } }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 800; padding: 14px 16px; border-radius: 12px; font-size: 15px; line-height: 1.35; }
+  .btn.main { background: var(--mint); color: #0b1b3a; border: 1.5px solid #0e8f60; }
+  .btn.ghost { background: #fff; color: #10264d; border: 1.5px solid #10264d; }
+  .btn small { display: block; font-weight: 600; font-size: 12px; opacity: .78; margin-top: 3px; }
+  .changes { list-style: none; margin-top: 12px; }
+  .changes li { padding: 9px 0; border-bottom: 1px dashed #e3eaf5; font-size: 14px; }
+  .changes li:last-child { border-bottom: none; }
+  .changes b { color: #10264d; }
+  .changes small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .dates { margin-top: 10px; }
+  .dates li { margin-left: 16px; padding: 3px 0; font-size: 13.5px; color: #33425c; }
+  .disclaimer { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-left: 5px solid #10264d; border-radius: 12px; padding: 16px 18px; font-size: 13px; color: #3b4a63; line-height: 1.65; }
+  .disclaimer b { display: block; color: #10264d; font-size: 13.5px; margin-bottom: 4px; }
+  footer { background: #0b1b3a; color: #9fb6da; padding: 24px 0 36px; font-size: 12.5px; line-height: 1.7; }
+  footer b { color: #fff; }
+  footer a { color: #cfe0ff; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">2026년 귀속 연말정산 · 2027년 1~2월 제출용 · 무료</span>
+    <h1>연말정산, <em>이 3가지</em>는<br>제출 전에 꼭 확인하세요</h1>
+    <p class="sub">고향사랑기부금 세액공제 · 보육수당 비과세 · 2017년생 자녀세액공제 제외.
+      숫자만 넣으면 30초 만에 바로 계산돼요. 입력한 값은 서버로 보내지 않고 이 기기에서만 계산해요.</p>
+    <div class="hero-notes">
+      <span class="pill">고향사랑기부금 44% 구간</span>
+      <span class="pill">보육수당 월 20만 원</span>
+      <span class="pill">2017년생은 제외</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- 1. 고향사랑기부금 -->
+    <section class="card" id="donation">
+      <h2><span class="num">1</span> 고향사랑기부금 세액공제 계산기</h2>
+      <p class="lead">2026년 귀속부터 <b>10만~20만 원 구간 공제율 44%</b>(지방소득세 포함)가 새로 생겼어요.</p>
+      <div class="grid">
+        <div>
+          <label class="f" for="donAmount"><span>2026년에 낸 고향사랑기부금 합계</span>납입 금액 (원)</label>
+          <input id="donAmount" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 300000" value="">
+          <p class="hint">2026.12.31(목)까지 납입한 금액이 대상이에요.</p>
+          <label class="chk" for="donDisaster">
+            <input id="donDisaster" type="checkbox">
+            <span style="color:#2c3b56;font-size:13.5px;font-weight:700;">특별재난지역 고향사랑기부금이에요
+              <span>20만 원 초과분 공제율이 16.5% → 33%(지방소득세 포함)로 높아져요</span>
+            </span>
+          </label>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="row"><span>예상 세액공제 합계</span><big id="donTotal">0원</big></div>
+          <ul class="break">
+            <li><span>10만 원 이하 × 100%</span><b id="donB1">0원</b></li>
+            <li><span>10만~20만 원 × 44%</span><b id="donB2">0원</b></li>
+            <li><span id="donB3Label">20만 원 초과 × 16.5%</span><b id="donB3">0원</b></li>
+          </ul>
+          <p class="fine">공제율 100% / 44% / 16.5%(특별재난지역 33%) — 모두 지방소득세 포함 기준이에요. 실제 공제 가능 여부와 한도는 개인 조건에 따라 달라질 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 보육수당 -->
+    <section class="card" id="childcare">
+      <h2><span class="num">2</span> 보육수당 비과세 체크</h2>
+      <p class="lead">6세 이하(2020.1.1 이후 출생) 자녀는 <b>1인당 월 20만 원</b>까지 비과세예요. 자녀가 2명이면 월 40만 원, 맞벌이는 각자 적용받을 수 있어요.</p>
+      <div class="grid">
+        <div>
+          <label class="f" for="ccChildren"><span>2020.1.1 이후 출생(2026년 기준 6세 이하)</span>자녀 수 (명)</label>
+          <input id="ccChildren" type="number" inputmode="numeric" min="0" max="10" step="1" placeholder="예: 1" value="">
+          <label class="f" for="ccMonthly" style="margin-top:12px;"><span>회사에서 받는 보육수당 (한 달 총액)</span>월 보육수당 (원)</label>
+          <input id="ccMonthly" type="number" inputmode="numeric" min="0" step="10000" placeholder="예: 200000" value="">
+          <label class="chk" for="ccDual">
+            <input id="ccDual" type="checkbox">
+            <span style="color:#2c3b56;font-size:13.5px;font-weight:700;">맞벌이예요
+              <span>부모 각자 회사에서 받는 보육수당에 각각 비과세 한도가 적용돼요</span>
+            </span>
+          </label>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="row"><span>월 비과세 한도</span><big id="ccLimitM">0원</big></div>
+          <div class="row"><span>연간 비과세 한도</span><b id="ccLimitY">0원</b></div>
+          <div class="row"><span>한도를 넘는 금액 (과세)</span><b id="ccOver">0원</b></div>
+          <p class="fine">자녀 1인당 월 20만 원 기준이에요. 비과세 한도를 넘는 금액은 과세 소득에 들어가요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 2017년생 -->
+    <section class="card" id="child2017">
+      <h2><span class="num">3</span> 2017년생 자녀세액공제 체크</h2>
+      <p class="lead">2026년 귀속 자녀세액공제 대상은 <b>9세 이상(2016년생까지)</b>예요. <b>2017년생은 경과규정으로 제외</b>돼요.</p>
+      <div class="radios" role="radiogroup" aria-label="2017년생 자녀 여부">
+        <label><input type="radio" name="child2017" value="no" checked> 2017년생 자녀가 없어요</label>
+        <label><input type="radio" name="child2017" value="yes"> 2017년생 자녀가 있어요</label>
+      </div>
+      <div id="c2017Status" class="status st-neutral">2017년생 자녀가 없다면 이 항목은 그대로 넘어가도 돼요.<small>2016년생 이하 자녀는 자녀세액공제 대상이에요. 실제 공제액은 소득·자녀 수에 따라 달라지므로 회사 담당자에게 확인하세요.</small></div>
+    </section>
+
+    <!-- 총정리 -->
+    <section class="total" id="summary">
+      <h2>한눈에 정리</h2>
+      <div class="trow"><span>고향사랑기부금 예상 세액공제</span><b id="sumDon">0원</b></div>
+      <div class="trow"><span>보육수당 월 비과세 한도</span><b id="sumCc">0원</b></div>
+      <div class="trow"><span>2017년생 자녀세액공제</span><b id="sum2017">해당 없음</b></div>
+      <div class="trow big"><span>계산된 세액공제 합계</span><b id="sumTotal">0원</b></div>
+      <p class="fine">합계는 고향사랑기부금 세액공제만 더한 금액이에요. 보육수당 비과세는 세금이 직접 줄어드는 금액이 아니라 과세 소득에서 빠지는 금액이라 합계에 넣지 않았어요. 2017년생 해당 여부는 금액이 아니라 대상 여부만 확인하는 항목이에요.</p>
+
+      <div class="cta">
+        <a class="btn main" href="https://www.postype.com/@yearend-tax-note/post/24033031?utm_source=yearend-tax-calc&utm_medium=cta&utm_campaign=taxcalc" target="_blank" rel="noopener">2026년 귀속 연말정산<br>1장 체크리스트 보기<small>포스타입 · 1,900P · 9가지 달라진 점 + 점검표</small></a>
+        <a class="btn ghost" href="https://www.postype.com/@yearend-tax-note/post/24034952?utm_source=yearend-tax-calc&utm_medium=cta&utm_campaign=taxcalc" target="_blank" rel="noopener">무료 미리보기 먼저 읽기<small>포스타입 무료 글 · 놓치기 쉬운 항목 요약</small></a>
+      </div>
+    </section>
+
+    <!-- 일정 -->
+    <section class="card">
+      <h2>꼭 챙겨야 할 일정</h2>
+      <ul class="dates">
+        <li><b>2026.12.31(목)</b> — 지출·납입·기부·혼인신고 마감 (카드, 월세, 연금저축·IRP, 고향사랑기부금 등)</li>
+        <li><b>2027.01.15</b> — 국세청 홈택스 간소화 서비스 개통 (국민성장펀드 납입액 추가, 46종 자료 제공)</li>
+        <li><b>~2027.01.19</b> — (일괄제공 이용 시) 근로자 홈택스 자료 제공 동의 마감 (기동의자는 재동의 불필요)</li>
+        <li><b>2027.01.20경</b> — 추가·수정 자료 반영 최종 확정자료 제공 (개통 첫날보다 1월 20일 이후 조회본 제출 권장)</li>
+        <li><b>2027.01 하순~02 초</b> — 소속 회사별 연말정산 서류 제출 마감 (사내 공지 확인)</li>
+      </ul>
+    </section>
+
+    <!-- 달라진 점 -->
+    <section class="card">
+      <h2>2026년 귀속, 달라진 점 9가지</h2>
+      <ul class="changes">
+        <li><b>보육수당 비과세</b> — 6세 이하(2020.1.1 이후 출생) 자녀 1인당 월 20만 원 (자녀 2명 시 월 40만 원, 맞벌이 각자 적용 가능)</li>
+        <li><b>신용카드 기본한도</b> — 총급여 7천만 이하 1명 350만/2명↑ 400만, 초과 1명 275만/2명↑ 300만 (헬스장·수영장 소득공제 30% 1년 치 전액 반영, 대중교통 추가공제 2026년 귀속까지 유지)</li>
+        <li><b>자녀세액공제 연령</b> — 2026년 귀속 기준 9세 이상(2016년생까지) 대상. 2017년생은 경과규정 제외(공제 불가), 과다공제 주의</li>
+        <li><b>예체능 학원비 공제</b> — 9세 미만 또는 초등 2학년 이하 예능학원·체육시설 수강료 15% 세액공제 (주 1회 이상 월 단위 교습과정, 개별 요건 확인 필요)</li>
+        <li><b>부양가족 교육비</b> — 대학생 등 부양가족 소득요건(연 100만 원 이하) 폐지 (대학생 1인당 연 900만 원 한도, 15%)</li>
+        <li><b>월세액 세액공제</b> — 무주택 세대주와 다른 시·군·자치구 거주 배우자도 각각 공제 가능 (총급여 8천만 이하, 5,500만 이하 17% / 초과 15%, 부부 합산 연 1,000만 한도, 자녀·손자녀 3명↑ 면적 100㎡ 이하 완화)</li>
+        <li><b>고향사랑기부금</b> — 10만 이하 100% / 10만~20만 원 44% / 20만 초과 16.5% (특별재난지역 33%, 지방소득세 포함)</li>
+        <li><b>생산직 비과세</b> — 야간·연장근로수당 비과세(연 240만 한도) 기준 상향 (월정액 260만 원 이하, 직전 총급여 3,700만 원 이하)</li>
+        <li><b>국민성장펀드(신설)</b> — 전용저축 3년 이상 투자 시 최대 1,800만 원 소득공제 (3천만 이하 40%, 3~5천만 20%, 5~7천만 10%, 3년 내 환매 시 추징 주의, 간소화 46종 포함)</li>
+      </ul>
+    </section>
+
+    <!-- 면책 -->
+    <section class="disclaimer" id="disclaimer">
+      <b>안내 및 면책</b>
+      본 자료는 공개된 세법·국세청 안내를 바탕으로 정리한 참고용 체크리스트이며, 개별 세무 자문이나 신고 대행이 아닙니다. 실제 공제 가능 여부와 한도, 제출 서류는 개인 조건 및 최종 유권해석에 따라 달라질 수 있으므로, 최종 신고 전 소속 회사 담당자·세무 전문가·국세상담센터(126)를 통해 확인하세요.
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>2026년 귀속 연말정산 무료 간이 계산기</b> · 입력값은 이 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않아요.</p>
+    <p>전체 체크리스트: <a href="https://www.postype.com/@yearend-tax-note/post/24033031" target="_blank" rel="noopener">포스타입 24033031 (1,900P)</a> · 무료 글: <a href="https://www.postype.com/@yearend-tax-note/post/24034952" target="_blank" rel="noopener">포스타입 24034952</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function num(el) {
+    var v = parseFloat(el.value);
+    return isFinite(v) && v > 0 ? Math.floor(v) : 0;
+  }
+  function won(n) {
+    return Math.round(n).toLocaleString("ko-KR") + "원";
+  }
+
+  // 고향사랑기부금 세액공제
+  // 10만 원 이하 100% / 10만~20만 원 44% / 20만 원 초과 16.5% (특별재난지역 33%) — 지방소득세 포함
+  function calcDonation(amount, disaster) {
+    amount = Math.max(0, Math.floor(amount || 0));
+    var b1 = Math.min(amount, 100000);
+    var b2 = Math.min(Math.max(amount - 100000, 0), 100000);
+    var b3 = Math.max(amount - 200000, 0);
+    var r3 = disaster ? 0.33 : 0.165;
+    var c1 = Math.round(b1 * 1.0);
+    var c2 = Math.round(b2 * 0.44);
+    var c3 = Math.round(b3 * r3);
+    return { b1: b1, c1: c1, b2: b2, c2: c2, b3: b3, c3: c3, r3: r3, total: c1 + c2 + c3 };
+  }
+
+  // 보육수당 비과세: 6세 이하(2020.1.1 이후 출생) 자녀 1인당 월 20만 원
+  function calcChildcare(children, monthlyTotal) {
+    children = Math.max(0, Math.floor(children || 0));
+    monthlyTotal = Math.max(0, Math.floor(monthlyTotal || 0));
+    var limitMonthly = children * 200000;
+    var over = Math.max(0, monthlyTotal - limitMonthly);
+    return { limitMonthly: limitMonthly, limitYearly: limitMonthly * 12, over: over };
+  }
+
+  // expose for tests
+  window.__taxcalc = { calcDonation: calcDonation, calcChildcare: calcChildcare };
+
+  var donAmount = document.getElementById("donAmount");
+  var donDisaster = document.getElementById("donDisaster");
+  var ccChildren = document.getElementById("ccChildren");
+  var ccMonthly = document.getElementById("ccMonthly");
+  var ccDual = document.getElementById("ccDual");
+  var radios = document.querySelectorAll('input[name="child2017"]');
+  var st2017 = document.getElementById("c2017Status");
+
+  function renderDonation() {
+    var r = calcDonation(num(donAmount), donDisaster.checked);
+    document.getElementById("donTotal").textContent = won(r.total);
+    document.getElementById("donB1").textContent = won(r.c1);
+    document.getElementById("donB2").textContent = won(r.c2);
+    document.getElementById("donB3").textContent = won(r.c3);
+    document.getElementById("donB3Label").textContent = "20만 원 초과 × " + (donDisaster.checked ? "33%" : "16.5%");
+    return r;
+  }
+
+  function renderChildcare() {
+    var r = calcChildcare(num(ccChildren), num(ccMonthly));
+    document.getElementById("ccLimitM").textContent = won(r.limitMonthly);
+    document.getElementById("ccLimitY").textContent = won(r.limitYearly);
+    document.getElementById("ccOver").textContent = won(r.over);
+    return r;
+  }
+
+  function current2017() {
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) return radios[i].value;
+    }
+    return "no";
+  }
+
+  function render2017() {
+    var v = current2017();
+    if (v === "yes") {
+      st2017.className = "status st-warn";
+      st2017.innerHTML = "2017년생은 2026년 귀속 자녀세액공제 대상이 아니에요. 작년 서류를 그대로 올리면 과다공제가 될 수 있어요.<small>2026년 귀속 기준 9세 이상(2016년생까지)이 대상이에요. 2016년생 이하 자녀가 따로 있다면 그 자녀는 대상이에요.</small>";
+    } else {
+      st2017.className = "status st-neutral";
+      st2017.innerHTML = "2017년생 자녀가 없다면 이 항목은 그대로 넘어가도 돼요.<small>2016년생 이하 자녀는 자녀세액공제 대상이에요. 실제 공제액은 소득·자녀 수에 따라 달라지므로 회사 담당자에게 확인하세요.</small>";
+    }
+    return v;
+  }
+
+  function renderSummary(r, c, v2017) {
+    document.getElementById("sumDon").textContent = won(r.total);
+    document.getElementById("sumCc").textContent = won(c.limitMonthly);
+    document.getElementById("sum2017").textContent = v2017 === "yes" ? "공제 대상 아님" : "해당 없음";
+    document.getElementById("sumTotal").textContent = won(r.total);
+  }
+
+  function renderAll() {
+    var r = renderDonation();
+    var c = renderChildcare();
+    var v = render2017();
+    renderSummary(r, c, v);
+  }
+
+  [donAmount, donDisaster, ccChildren, ccMonthly, ccDual].forEach(function (el) {
+    el.addEventListener("input", renderAll);
+    el.addEventListener("change", renderAll);
+  });
+  for (var i = 0; i < radios.length; i++) {
+    radios[i].addEventListener("change", renderAll);
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
