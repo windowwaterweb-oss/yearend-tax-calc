@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://windowwaterweb-oss.github.io/yearend-tax-calc/sitemap.xml
